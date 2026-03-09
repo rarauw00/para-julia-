@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Nuestra historia</title>
+<style>
+body{
+background:#0b0f1a;
+color:white;
+font-family:Arial;
+text-align:center;
+margin:0;
+padding:0;
+}
+
+section{
+padding:60px 20px;
+}
+
+h1{
+font-size:40px;
+}
+
+.timeline{
+max-width:600px;
+margin:auto;
+text-align:left;
+}
+
+.event{
+margin:30px 0;
+padding:20px;
+background:#1b2236;
+border-radius:10px;
+}
+
+button{
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+#no{
+position:relative;
+}
+
+.star{
+position:fixed;
+width:2px;
+height:2px;
+background:white;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.2;}
+to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<section>
+<h1>Julia 💫</h1>
+<p>Esta historia empezó sin que el destino avisara.</p>
+<button onclick="start()">Entrar en nuestra historia</button>
+</section>
+
+<section id="chat" style="display:none">
+<h1>Chat del destino</h1>
+<p>Destino: Hola Julia.</p>
+<p>Destino: Tengo algo que enseñarte.</p>
+<p>Destino: Todo empezó con unas conversaciones que duraban hasta las 6 de la mañana...</p>
+<p>Destino: Un chico salía de trabajar...</p>
+<p>Destino: Y alguien apareció que cambiaría muchas cosas.</p>
+</section>
+
+<section class="timeline">
+
+<div class="event">
+<h3>Nuestras primeras noches</h3>
+<p>Quedábamos por la noche cuando yo salía de trabajar y hablábamos hasta las 6 de la mañana.</p>
+</div>
+
+<div class="event">
+<h3>Ir uno a casa del otro</h3>
+<p>Esos momentos tranquilos, simples, pero llenos de algo especial.</p>
+</div>
+
+<div class="event">
+<h3>El primer "te quiero"</h3>
+<p>Un momento pequeño... pero que significaba muchísimo.</p>
+</div>
+
+<div class="event">
+<h3>El viaje a esquiar</h3>
+<p>Nieve, risas y recuerdos que siempre quedarán.</p>
+</div>
+
+<div class="event">
+<h3>Andorra</h3>
+<p>Una aventura más que sumamos a nuestra historia.</p>
+</div>
+
+<div class="event">
+<h3>Noches de boleras y amigos</h3>
+<p>Risas, bromas y momentos que hacen la vida bonita.</p>
+</div>
+
+<div class="event">
+<h3>Las noches hablando</h3>
+<p>Charlas profundas, risas infinitas y mil historias compartidas.</p>
+</div>
+
+<div class="event">
+<h3>Y esto es solo el principio</h3>
+<p>Quedan viajes, aventuras, historias y mil momentos más por vivir.</p>
+</div>
+
+</section>
+
+<section>
+<h1>Tengo una pregunta</h1>
+<p>Julia... ¿seguimos escribiendo esta historia juntos?</p>
+
+<button onclick="yes()">Sí ❤️</button>
+<button id="no" onmouseover="move()">No</button>
+
+<p id="respuesta"></p>
+</section>
+
+<script>
+
+function start(){
+document.getElementById("chat").style.display="block"
+}
+
+function move(){
+let btn=document.getElementById("no")
+btn.style.left=Math.random()*200+"px"
+btn.style.top=Math.random()*200+"px"
+}
+
+function yes(){
+document.getElementById("respuesta").innerHTML="Sabía que dirías que sí ❤️"
+}
+
+for(let i=0;i<100;i++){
+let star=document.createElement("div")
+star.className="star"
+star.style.left=Math.random()*100+"%"
+star.style.top=Math.random()*100+"%"
+document.body.appendChild(star)
+}
+
+</script>
+
+</body>
+</html>
